@@ -64,6 +64,7 @@ prova.group(archetype_spec.label .. ":ci", { requires = { "docker" }, tags = { "
   })
 end)
 
--- E7's released-tag bar, as the `p6m-pin` reminder: DUE while the manifest pins `dev` (the
--- YP6M-3372 staging window), silent again once the pin returns to a released tag.
+-- E7's released-tag bar, as the `p6m-pin` reminder: DUE while the manifest pins a branch, silent
+-- while it pins a released tag. CI heeds it (`heed = ["p6m-pin"]` on `[profiles.ci]`), so a slip
+-- back to a branch pin fails CI.
 p6m.pin_reminder()

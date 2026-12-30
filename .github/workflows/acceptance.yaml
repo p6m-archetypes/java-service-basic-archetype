@@ -2,7 +2,7 @@ name: Acceptance
 
 on:
   push:
-    branches: [main, dev]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -16,10 +16,19 @@ jobs:
     name: Prova
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       # No language toolchain step (S8b): the suite renders, inspects, and builds the archetype's
       # own production image. Docker is the single requirement.
       - uses: prova-rs/run-action@v1
         with:
           profile: ci
           args: "-U"
+
+      # The design docs are the spec (docs/design/): every claim there must be evidenced by a
+      # proof that passed in the run above, and every proof must be backed by a claim. The action
+      # leaves prova on PATH and the run record in .prova/var/.
+      - name: Every claim proven
+        run: prova attest
+
+      - name: Every proof backed by a claim
+        run: prova specs backfill
