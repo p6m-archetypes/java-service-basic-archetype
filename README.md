@@ -1,4 +1,5 @@
 # java-service-basic-archetype
 
-Baseline `main`. All implementation lives on the long-running `dev` branch and lands
-here via a reviewed pull request (SOC 2 change management).
+Changes land on `main` through a reviewed pull request (SOC 2 change management), and a release
+moves the `v1` tag. Catalogs source the archetype from that tag:
+`https://github.com/p6m-archetypes/java-service-basic-archetype.git#v1`.
